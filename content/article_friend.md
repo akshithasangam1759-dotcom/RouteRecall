@@ -51,7 +51,7 @@ Over a simulated month (about 400 calls):
 | | Map only | RouteRecall |
 |---|---|---|
 | Avg minutes to admission, trap calls | 20.4 | **16.4** |
-| Avg minutes to admission, all calls | 15.8 | **14.2** |
+| Avg minutes to admission, all calls | 15.8 | **14.0** |
 | Patients refused at the door | 38 | **23** |
 
 The learning curve is the part I like. In week one the two policies are nearly identical, because there's nothing to remember yet. By week three the gap opens, and it holds after the cath-lab change, because evidence decays with a 14-day half-life and recent refusals outweigh old acceptances.
