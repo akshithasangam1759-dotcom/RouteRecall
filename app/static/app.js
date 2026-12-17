@@ -4,6 +4,7 @@ const api = async (path, body) => {
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
   return r.json();
 };
+const md = (s) => esc(s).replace(/^#{1,4} (.*)$/gm, "<b>$1</b>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^\s*[*-] /gm, "• ");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 let META, current = null, lastRec = null;
@@ -117,7 +118,7 @@ $("#resetBtn").onclick = async () => { if (confirm("Wipe all memory?")) { await 
 
 async function loadBeliefs() {
   const b = (await api("/api/beliefs")).beliefs;
-  $("#beliefs").innerHTML = b.map((x) => `<div class="belief ${x.severity || ""}"><b>${esc(x.name)}</b><div class="c">${esc(x.content)}</div></div>`).join("") || `<div class="muted">No beliefs yet. Load history or dispatch some calls.</div>`;
+  $("#beliefs").innerHTML = b.map((x) => `<div class="belief ${x.severity || ""}"><b>${esc(x.name)}</b><div class="c">${md(x.content)}</div></div>`).join("") || `<div class="muted">No beliefs yet. Load history or dispatch some calls.</div>`;
 }
 async function loadCurve() {
   try {
@@ -133,7 +134,7 @@ async function loadCurve() {
 }
 $("#askForm").onsubmit = async (e) => {
   e.preventDefault(); $("#answer").textContent = "Reflecting…";
-  try { $("#answer").textContent = (await api("/api/reflect", { question: new FormData(e.target).get("q") })).answer; } catch (err) { $("#answer").textContent = err.message; }
+  try { $("#answer").innerHTML = md((await api("/api/reflect", { question: new FormData(e.target).get("q") })).answer); } catch (err) { $("#answer").textContent = err.message; }
 };
 $("#noteForm").onsubmit = async (e) => {
   e.preventDefault(); const f = new FormData(e.target);

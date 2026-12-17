@@ -43,14 +43,24 @@ class HindsightMemory(MemoryStore):
     CACHE_TTL = 20.0
 
     def __init__(self, base_url: str, api_key: str | None, bank_id: str):
-        from hindsight_client import Hindsight
-
-        self.client = Hindsight(base_url=base_url, api_key=api_key, max_attempts=3)
+        self._client_args = dict(base_url=base_url, api_key=api_key, max_attempts=3)
+        self._local = threading.local()
         self.bank_id = bank_id
         self._cache: tuple[float, list[OutcomeRecord]] | None = None
         self._lock = threading.Lock()
         self._retains_since_refresh = 0
         self._ensure_bank()
+
+    @property
+    def client(self):
+        """One SDK client per thread: the sync client wraps an asyncio/aiohttp session that is
+        bound to the thread's event loop, and FastAPI runs sync endpoints on a thread pool."""
+        c = getattr(self._local, "client", None)
+        if c is None:
+            import hindsight_client
+
+            c = self._local.client = hindsight_client.Hindsight(**self._client_args)
+        return c
 
     # ---------- setup ----------
     def _ensure_bank(self) -> None:

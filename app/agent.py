@@ -33,6 +33,8 @@ admitted, using refusal risk and road delays learned from past calls. Your job:
   (for example about a specific hospital, road or place).
 - Recommend one hospital. Keep the engine's top pick unless a recalled memory gives a concrete,
   recent reason it is wrong (closed gate, equipment down, no beds). If you override, cite it.
+- If your pick is not the nearest hospital, say in the briefing why the nearest one is a bad
+  idea right now, citing what memory shows (refusals, reasons, delays, dates).
 - Be brief: the dispatcher is on the phone with a crew.
 Return ONLY JSON:
 {"recommended_hospital_id": "...", "briefing": "max 3 short sentences", "warnings": ["..."],
@@ -108,7 +110,7 @@ class DispatchAgent:
         without_mem = rank(call, None)
         if not with_mem:
             raise ValueError("No hospital in range can treat this injury type")
-        memories = self._initial_recall(call, with_mem)
+        memories = self._initial_recall(call, with_mem, without_mem[0] if without_mem else None)
         t2 = time.perf_counter()
         rec = Recommendation(
             call=call,
@@ -125,8 +127,10 @@ class DispatchAgent:
         return rec
 
     # ---------- internals ----------
-    def _initial_recall(self, call: Call, ranked: list[Candidate]) -> list[MemoryHit]:
+    def _initial_recall(self, call: Call, ranked: list[Candidate], nearest: Candidate | None = None) -> list[MemoryHit]:
         top = ranked[:3]
+        if nearest and nearest.hospital_id not in {c.hospital_id for c in top}:
+            top = [nearest, *ranked[:2]]  # always ask about the hospital the map would pick
         query = (
             f"{INJURY_LABELS[call.injury]} patient near {call.location} during {BAND_LABELS[call.band].lower()}. "
             f"What do we know about {', '.join(c.name for c in top)} and the roads into them?"
@@ -162,6 +166,8 @@ class DispatchAgent:
         return (
             f"CALL {call.id} at {call.ts:%a %d %b %H:%M} ({BAND_LABELS[call.band]}), {call.location}. "
             f"{INJURY_LABELS[call.injury]}, severity {call.severity}/5. Caller: {call.caller_note or 'n/a'}\n\n"
+            f"MAP-ONLY PICK (nearest capable hospital, what a dispatcher without memory would choose): "
+            f"{rec.without_memory[0].name} [{rec.without_memory[0].hospital_id}]\n\n"
             f"RANKING (memory-informed):\n" + "\n".join(rows) + "\n\nRECALLED MEMORIES:\n" + "\n".join(mems)
         )
 
