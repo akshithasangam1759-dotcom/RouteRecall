@@ -1,0 +1,5 @@
+# Copy to agent_config.yaml (git-ignored) and paste the values from
+# Band -> Agents -> Connect remote agent -> "Agent Created Successfully!"
+routerecall:
+  agent_id: "<ID>"
+  api_key: "<API Key>"
