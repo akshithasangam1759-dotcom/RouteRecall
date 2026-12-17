@@ -1,0 +1,18 @@
+# RouteRecall + (optionally) a self-hosted Hindsight server.
+# With Hindsight Cloud: set HINDSIGHT_API_KEY in .env and run `docker compose up app`.
+# Fully self-hosted:   set HINDSIGHT_API_LLM_API_KEY (e.g. your Groq key) and run `docker compose --profile selfhost up`.
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+  hindsight:
+    profiles: ["selfhost"]
+    image: images.hindsight.ai/hindsight:latest
+    ports: ["8888:8888", "9999:9999"]
+    environment:
+      HINDSIGHT_API_LLM_PROVIDER: groq
+      HINDSIGHT_API_LLM_API_KEY: ${HINDSIGHT_API_LLM_API_KEY:-}
+    volumes: ["hindsight-data:/home/hindsight/.pg0"]
+volumes:
+  hindsight-data:

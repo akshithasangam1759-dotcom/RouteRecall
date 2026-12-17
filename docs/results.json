@@ -1,0 +1,71 @@
+{
+  "overall": {
+    "trap_calls": 175,
+    "trap_map_only_avg_min": 20.4,
+    "trap_routerecall_avg_min": 16.4,
+    "calls": 401,
+    "map_only_avg_min": 15.8,
+    "routerecall_avg_min": 14.0,
+    "map_only_refusals": 38,
+    "routerecall_refusals": 23,
+    "different_choice": 67,
+    "minutes_saved_total": 724.0
+  },
+  "weeks": {
+    "1": {
+      "trap_calls": 28,
+      "trap_map_only_avg_min": 14.9,
+      "trap_routerecall_avg_min": 13.5,
+      "calls": 72,
+      "map_only_avg_min": 13.8,
+      "routerecall_avg_min": 12.9,
+      "map_only_refusals": 2,
+      "routerecall_refusals": 0,
+      "different_choice": 5
+    },
+    "2": {
+      "trap_calls": 42,
+      "trap_map_only_avg_min": 19.4,
+      "trap_routerecall_avg_min": 17.3,
+      "calls": 73,
+      "map_only_avg_min": 16.8,
+      "routerecall_avg_min": 15.5,
+      "map_only_refusals": 7,
+      "routerecall_refusals": 8,
+      "different_choice": 15
+    },
+    "3": {
+      "trap_calls": 36,
+      "trap_map_only_avg_min": 24.8,
+      "trap_routerecall_avg_min": 17.4,
+      "calls": 90,
+      "map_only_avg_min": 18.4,
+      "routerecall_avg_min": 15.4,
+      "map_only_refusals": 12,
+      "routerecall_refusals": 5,
+      "different_choice": 17
+    },
+    "4": {
+      "trap_calls": 39,
+      "trap_map_only_avg_min": 21.5,
+      "trap_routerecall_avg_min": 17.3,
+      "calls": 84,
+      "map_only_avg_min": 15.8,
+      "routerecall_avg_min": 13.9,
+      "map_only_refusals": 11,
+      "routerecall_refusals": 8,
+      "different_choice": 16
+    },
+    "5": {
+      "trap_calls": 30,
+      "trap_map_only_avg_min": 20.1,
+      "trap_routerecall_avg_min": 15.4,
+      "calls": 82,
+      "map_only_avg_min": 13.8,
+      "routerecall_avg_min": 12.1,
+      "map_only_refusals": 6,
+      "routerecall_refusals": 2,
+      "different_choice": 14
+    }
+  }
+}

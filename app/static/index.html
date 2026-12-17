@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RouteRecall · 108 Dispatch Copilot</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">✚</span> RouteRecall <small>108 dispatch copilot · Hyderabad</small></div>
+  <div class="status">
+    <span id="backend" class="pill">memory: …</span>
+    <span id="llm" class="pill">llm: …</span>
+    <span id="memcount" class="pill">0 outcomes remembered</span>
+    <button id="seedBtn" class="ghost" title="Replay 3 weeks of past calls into memory">Load 3 weeks of history</button>
+    <button id="resetBtn" class="ghost danger" title="Wipe memory">Wipe memory</button>
+  </div>
+</header>
+
+<main>
+  <aside id="left">
+    <h3>Incoming calls</h3>
+    <div id="scenarios"></div>
+    <button id="randomBtn" class="ghost wide">+ Random call</button>
+    <details>
+      <summary>Custom call</summary>
+      <form id="customForm">
+        <label>Location <select name="spot" id="spotSel"></select></label>
+        <label>Injury <select name="injury" id="injSel"></select></label>
+        <label>Time <input type="time" name="time" value="23:30" /></label>
+        <label>Severity <input type="number" name="severity" min="1" max="5" value="4" /></label>
+        <button type="submit" class="wide">Take call</button>
+      </form>
+    </details>
+  </aside>
+
+  <section id="center">
+    <div id="map"></div>
+    <div id="callbar" class="hidden"></div>
+  </section>
+
+  <aside id="right">
+    <div id="empty" class="muted">Pick an incoming call on the left. RouteRecall compares what a map alone would do with what the dispatch centre's memory knows.</div>
+    <div id="rec" class="hidden">
+      <div class="compare">
+        <div class="card baseline">
+          <div class="label">Without memory (map only)</div>
+          <div class="hosp" id="baseName"></div>
+          <div class="muted" id="baseWhy"></div>
+        </div>
+        <div class="card copilot">
+          <div class="label">RouteRecall (with memory)</div>
+          <div class="hosp" id="recName"></div>
+          <div class="muted" id="recWhy"></div>
+        </div>
+      </div>
+      <div id="briefing" class="briefing"></div>
+      <ul id="warnings" class="warnings"></ul>
+      <div id="radio" class="radio"></div>
+      <div class="actions">
+        <button id="sendRec">Dispatch to RouteRecall pick</button>
+        <button id="sendBase" class="ghost">Dispatch to nearest</button>
+      </div>
+      <div id="outcome" class="outcome hidden"></div>
+
+      <h4>Ranking <span class="muted small">expected minutes to admission = ETA × learned road delay + refusal risk × 27 min diversion</span></h4>
+      <table id="rankTable"><thead><tr><th>#</th><th>Hospital</th><th>Map ETA</th><th>Road</th><th>Refusal risk</th><th>Expected</th></tr></thead><tbody></tbody></table>
+
+      <h4>Recalled from memory <span id="recallMeta" class="muted small"></span></h4>
+      <ul id="memories" class="memories"></ul>
+    </div>
+  </aside>
+</main>
+
+<section id="bottom">
+  <nav>
+    <button data-tab="beliefs" class="tab active">What memory believes</button>
+    <button data-tab="ask" class="tab">Ask the memory</button>
+    <button data-tab="note" class="tab">Add crew note</button>
+    <button data-tab="curve" class="tab">Learning curve</button>
+  </nav>
+  <div id="tab-beliefs" class="tabpane"><div id="beliefs" class="beliefs"></div></div>
+  <div id="tab-ask" class="tabpane hidden">
+    <form id="askForm" class="row"><input name="q" placeholder="e.g. Why were Gachibowli night head-injury cases slow?" /><button>Ask</button></form>
+    <pre id="answer" class="answer"></pre>
+  </div>
+  <div id="tab-note" class="tabpane hidden">
+    <form id="noteForm" class="row">
+      <select name="hospital" id="noteHosp"><option value="">(no hospital)</option></select>
+      <input name="text" placeholder="e.g. Hitech City casualty gate 2 closed for construction, use service road" />
+      <button>Remember</button>
+    </form>
+    <div id="noteMsg" class="muted"></div>
+  </div>
+  <div id="tab-curve" class="tabpane hidden">
+    <div class="curve"><img id="curveImg" alt="Learning curve" /><div id="curveTable"></div></div>
+  </div>
+</section>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
